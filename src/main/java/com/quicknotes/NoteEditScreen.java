@@ -71,7 +71,7 @@ public class NoteEditScreen extends Screen {
                 Component.translatable("quicknotes.screen.edit.custom_label")
         );
         this.customTimeBox.setMaxLength(6);
-        this.customTimeBox.setFilter(s -> s.isEmpty() || s.chars().allMatch(Character::isDigit));
+        
         if (this.selectedDelaySeconds > 0) {
             if (this.selectedDelaySeconds % 60 == 0) {
                 this.unitMinutes = true;
