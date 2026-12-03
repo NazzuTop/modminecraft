@@ -26,7 +26,7 @@ public class QuickNotesClient implements ClientModInitializer {
                         .tooltip(Tooltip.create(Component.translatable("quicknotes.button.pause.tooltip")))
                         .build();
 
-                Screens.getButtons(screen).add(notesButton);
+                Screens.getWidgets(screen).add(notesButton);
             }
         });
     }
