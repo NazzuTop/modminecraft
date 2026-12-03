@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 public class NotesListScreen extends Screen {
-    private static final int ROW_HEIGHT = 24;
-    private static final int ROWS_PER_PAGE = 7;
+    private static final int ROW_HEIGHT = 25;
+    private static final int ROWS_PER_PAGE = 6;
 
     private final Screen parent;
     private int scrollOffset = 0;
@@ -29,24 +29,27 @@ public class NotesListScreen extends Screen {
 
         List<NoteEntry> notes = NotesManager.getNotes();
         int maxOffset = Math.max(0, notes.size() - ROWS_PER_PAGE);
-        if (scrollOffset > maxOffset) {
-            scrollOffset = maxOffset;
-        }
-        if (scrollOffset < 0) {
-            scrollOffset = 0;
-        }
+        if (scrollOffset > maxOffset) scrollOffset = maxOffset;
+        if (scrollOffset < 0) scrollOffset = 0;
 
-        int listWidth = Math.min(340, this.width - 40);
+        int listWidth = Math.min(360, this.width - 32);
         int startX = (this.width - listWidth) / 2;
-        int startY = 40;
+        int startY = 42;
+
+        // Top-right sound settings button
+        this.addRenderableWidget(
+                Button.builder(Component.translatable("quicknotes.screen.list.settings"), btn ->
+                        this.minecraft.gui.setScreen(new NotesSettingsScreen(this))
+                ).bounds(startX + listWidth - 76, 12, 76, 20).build()
+        );
 
         int end = Math.min(notes.size(), scrollOffset + ROWS_PER_PAGE);
         for (int i = scrollOffset; i < end; i++) {
             final NoteEntry note = notes.get(i);
             int rowY = startY + (i - scrollOffset) * ROW_HEIGHT;
 
-            int deleteWidth = 20;
-            int editWidth = 42;
+            int deleteWidth = 22;
+            int editWidth = 46;
             int gap = 4;
             int mainWidth = listWidth - deleteWidth - editWidth - gap * 2;
 
@@ -72,7 +75,7 @@ public class NotesListScreen extends Screen {
         }
 
         int bottomY = this.height - 32;
-        int btnWidth = 140;
+        int btnWidth = 148;
         this.addRenderableWidget(
                 Button.builder(Component.translatable("quicknotes.screen.list.add"), btn ->
                         this.minecraft.gui.setScreen(new NoteEditScreen(this, null))
@@ -88,8 +91,8 @@ public class NotesListScreen extends Screen {
 
     private String formatRowLabel(NoteEntry note) {
         String text = note.text == null ? "" : note.text.trim();
-        if (text.length() > 26) {
-            text = text.substring(0, 23) + "...";
+        if (text.length() > 24) {
+            text = text.substring(0, 21) + "...";
         }
         String timer;
         if (note.hasActiveTimer()) {
@@ -97,15 +100,14 @@ public class NotesListScreen extends Screen {
             long h = sec / 3600;
             long m = (sec % 3600) / 60;
             long s = sec % 60;
-            if (h > 0) {
-                timer = String.format("%d:%02d:%02d", h, m, s);
-            } else {
-                timer = String.format("%02d:%02d", m, s);
-            }
+            String clock = h > 0
+                    ? String.format("%d:%02d:%02d", h, m, s)
+                    : String.format("%02d:%02d", m, s);
+            timer = "§a" + clock + "§r";
         } else if (note.reminded) {
-            timer = Component.translatable("quicknotes.screen.list.reminded").getString();
+            timer = "§7" + Component.translatable("quicknotes.screen.list.reminded").getString() + "§r";
         } else {
-            timer = Component.translatable("quicknotes.screen.list.no_timer").getString();
+            timer = "§8" + Component.translatable("quicknotes.screen.list.no_timer").getString() + "§r";
         }
         return text + "  [" + timer + "]";
     }
@@ -131,7 +133,10 @@ public class NotesListScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFF);
+        int listWidth = Math.min(360, this.width - 32);
+        int startX = (this.width - listWidth) / 2;
+
+        graphics.text(this.font, this.title, startX, 18, 0xFFFFFF);
 
         if (NotesManager.getNotes().isEmpty()) {
             graphics.centeredText(

@@ -29,7 +29,7 @@ public class NoteEditScreen extends Screen {
     @Override
     protected void init() {
         int centerX = this.width / 2;
-        int boxWidth = Math.min(280, this.width - 40);
+        int boxWidth = Math.min(300, this.width - 36);
         int leftX = centerX - boxWidth / 2;
 
         this.noteBox = new EditBox(
@@ -61,17 +61,16 @@ public class NoteEditScreen extends Screen {
         addPresetButton(leftX + (btnW3 + 4), presetY2, btnW3, "quicknotes.screen.edit.preset.30m", 1800L);
         addPresetButton(leftX + (btnW3 + 4) * 2, presetY2, btnW3, "quicknotes.screen.edit.preset.1h", 3600L);
 
-        int customY = 160;
+        int customY = 162;
         this.customTimeBox = new EditBox(
                 this.font,
                 leftX,
                 customY,
-                boxWidth - 64,
+                boxWidth - 66,
                 20,
                 Component.translatable("quicknotes.screen.edit.custom_label")
         );
         this.customTimeBox.setMaxLength(6);
-        
         if (this.selectedDelaySeconds > 0) {
             if (this.selectedDelaySeconds % 60 == 0) {
                 this.unitMinutes = true;
@@ -91,7 +90,7 @@ public class NoteEditScreen extends Screen {
         );
 
         int bottomY = this.height - 32;
-        int actionW = 120;
+        int actionW = 136;
         this.addRenderableWidget(
                 Button.builder(Component.translatable("quicknotes.screen.edit.save"), btn -> saveAndClose())
                         .bounds(centerX - actionW - 4, bottomY, actionW, 20).build()
@@ -116,7 +115,6 @@ public class NoteEditScreen extends Screen {
                         this.unitMinutes = false;
                         this.customTimeBox.setValue(String.valueOf(seconds));
                     }
-
                 }).bounds(x, y, width, 20).build()
         );
     }
@@ -158,13 +156,13 @@ public class NoteEditScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         int centerX = this.width / 2;
-        int boxWidth = Math.min(280, this.width - 40);
+        int boxWidth = Math.min(300, this.width - 36);
         int leftX = centerX - boxWidth / 2;
 
         graphics.centeredText(this.font, this.title, centerX, 16, 0xFFFFFF);
         graphics.text(this.font, Component.translatable("quicknotes.screen.edit.note_label"), leftX, 40, 0xCCCCCC);
         graphics.text(this.font, Component.translatable("quicknotes.screen.edit.timer_label"), leftX, 84, 0xCCCCCC);
-        graphics.text(this.font, Component.translatable("quicknotes.screen.edit.custom_label"), leftX, 148, 0xCCCCCC);
+        graphics.text(this.font, Component.translatable("quicknotes.screen.edit.custom_label"), leftX, 150, 0xCCCCCC);
     }
 
     @Override

@@ -18,11 +18,16 @@ public class QuickNotesClient implements ClientModInitializer {
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof PauseScreen) {
+                int active = NotesManager.getActiveTimerCount();
+                Component label = active > 0
+                        ? Component.translatable("quicknotes.button.pause").append(" (" + active + ")")
+                        : Component.translatable("quicknotes.button.pause");
+
                 Button notesButton = Button.builder(
-                                Component.translatable("quicknotes.button.pause"),
+                                label,
                                 btn -> client.gui.setScreen(new NotesListScreen(screen))
                         )
-                        .bounds(scaledWidth / 2 + 108, scaledHeight / 4 + 48, 62, 20)
+                        .bounds(scaledWidth / 2 + 108, scaledHeight / 4 + 24, 72, 20)
                         .tooltip(Tooltip.create(Component.translatable("quicknotes.button.pause.tooltip")))
                         .build();
 

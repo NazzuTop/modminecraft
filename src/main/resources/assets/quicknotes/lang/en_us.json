@@ -4,9 +4,10 @@
   "quicknotes.screen.list.title": "Notes & Reminders",
   "quicknotes.screen.list.empty": "No notes yet. Click '+ Add Note'!",
   "quicknotes.screen.list.add": "+ Add Note",
+  "quicknotes.screen.list.settings": "⚙ Sound",
   "quicknotes.screen.list.done": "Done",
   "quicknotes.screen.list.edit": "Edit",
-  "quicknotes.screen.list.delete": "X",
+  "quicknotes.screen.list.delete": "✕",
   "quicknotes.screen.list.no_timer": "No timer",
   "quicknotes.screen.list.reminded": "Reminded",
   "quicknotes.screen.edit.title.new": "New Note",
@@ -25,6 +26,13 @@
   "quicknotes.screen.edit.preset.1h": "1h",
   "quicknotes.screen.edit.save": "Save",
   "quicknotes.screen.edit.cancel": "Cancel",
-  "quicknotes.toast.title": "Reminder!",
-  "quicknotes.chat.prefix": "[Reminder] "
+  "quicknotes.screen.settings.title": "Reminder Sound Settings",
+  "quicknotes.screen.settings.volume": "Volume: %s%%",
+  "quicknotes.screen.settings.sound_label": "Choose sound (click to preview):",
+  "quicknotes.screen.settings.test": "▶ Test",
+  "quicknotes.screen.settings.prev": "◀ Prev",
+  "quicknotes.screen.settings.next": "Next ▶",
+  "quicknotes.screen.settings.done": "Done",
+  "quicknotes.toast.title": "★ Reminder!",
+  "quicknotes.chat.header": "★ REMINDER: "
 }
